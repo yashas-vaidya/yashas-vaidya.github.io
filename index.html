@@ -7,19 +7,29 @@
   <meta name="author" content="Yashas Vaidya">
   <meta name="description" content="Yashas Vaidya: reinforcement learning researcher at Georgia Tech, working on reward design.">
   <style>
-    html { -webkit-text-size-adjust: 100%; }
+    :root {
+      color-scheme: light;
+      --bg: #fff; --text: #1f1f1f; --muted: #444; --faint: #777; --rule: #e3e3e3;
+      --link: #0b5cad; --notice-bg: #f5f8fc; --notice-border: #dbe5f1;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #15171a; --text: #e6e6e6; --muted: #b4b8be; --faint: #8b9098; --rule: #2e3237;
+      --link: #6cb0f5; --notice-bg: #1b222c; --notice-border: #2b3848;
+    }
+    html { -webkit-text-size-adjust: 100%; background: var(--bg); }
     body {
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-size: 14px;
       line-height: 1.6;
-      color: #1f1f1f;
-      background: #fff;
+      color: var(--text);
+      background: var(--bg);
       max-width: 800px;
       margin: 0 auto;
       padding: 56px 20px 64px;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: #0b5cad; text-decoration: none; }
+    a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 2px; }
     h1 { font-size: 34px; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 24px; text-align: center; }
     h2 {
@@ -27,7 +37,7 @@
       font-weight: 500;
       margin: 44px 0 16px;
       padding-bottom: 6px;
-      border-bottom: 1px solid #e3e3e3;
+      border-bottom: 1px solid var(--rule);
     }
     p { margin: 0 0 12px; }
     .intro { display: flex; align-items: center; gap: 36px; }
@@ -40,33 +50,50 @@
       .photo { width: 160px; height: 160px; }
     }
     .notice {
-      background: #f5f8fc;
-      border: 1px solid #dbe5f1;
-      border-left: 3px solid #0b5cad;
+      background: var(--notice-bg);
+      border: 1px solid var(--notice-border);
+      border-left: 3px solid var(--link);
       border-radius: 3px;
       padding: 12px 16px;
       margin: 28px 0 0;
     }
-    .paper { margin: 0 0 24px; color: #444; }
+    .paper { margin: 0 0 24px; color: var(--muted); }
     p + .paper { margin-top: 28px; }
-    .paper .title { font-weight: 700; color: #1f1f1f; margin-bottom: 1px; }
+    .paper .title { font-weight: 700; color: var(--text); margin-bottom: 1px; }
     @media (min-width: 880px) {
       .paper .title { white-space: nowrap; font-size: 14.5px; }
     }
     .paper .venue { font-style: italic; }
-    .paper .also { font-size: 12.5px; color: #777; }
-    .me { text-decoration: underline; text-underline-offset: 2px; color: #1f1f1f; }
+    .paper .also { font-size: 12.5px; color: var(--faint); }
+    .me { text-decoration: underline; text-underline-offset: 2px; color: var(--text); }
     footer {
       margin-top: 56px;
       padding-top: 12px;
-      border-top: 1px solid #e3e3e3;
+      border-top: 1px solid var(--rule);
       font-size: 13px;
-      color: #888;
+      color: var(--faint);
       text-align: right;
     }
+    #theme-toggle {
+      position: absolute; top: 16px; right: 20px;
+      font: inherit; font-size: 13px; color: var(--faint);
+      background: none; border: 1px solid var(--rule); border-radius: 4px;
+      padding: 3px 10px; cursor: pointer;
+    }
+    #theme-toggle:hover { color: var(--text); }
   </style>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
+
+  <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode"></button>
 
   <div class="intro">
     <div class="bio">
@@ -127,6 +154,20 @@
   </div>
 
   <footer>Last updated: 11 December 2026.</footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.getElementById('theme-toggle');
+      function label() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode'; }
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+  </script>
 
 </body>
 </html>
